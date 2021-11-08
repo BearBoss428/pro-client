@@ -12,13 +12,14 @@ import { UserCard } from "./UserCard";
 const AdminSellerDeleteBox = (props: any) => {
     const {sellers, error, isLoading, mutate} = useSellers();
 
-    const onBan = async (userId: string) => {
-        const response = await fetcher(`users/${userId}`,'DELETE', {});
+    const onBan = async (userId: string, sellerId: string) => {
+        await fetcher(`users/${userId}`,'DELETE', {});
+        await fetcher(`sellers/${sellerId}`,'DELETE', {});
         mutate();
     };
 
 
-    if(error) {
+    if(error || !sellers) {
         return (
             <Flex
             direction="column"
@@ -84,7 +85,7 @@ const AdminSellerDeleteBox = (props: any) => {
         >
           <ProductGrid >
                 {sellers.map((seller) => (
-                    <UserCard key={seller.id} user={seller.user} onBan={onBan}/>
+                    <UserCard key={seller.id} user={seller.user} onBan={(userId: string) => onBan(userId,seller.id)}/>
                 ))}
             </ProductGrid>
         </Box>
