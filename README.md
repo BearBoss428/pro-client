@@ -79,12 +79,3 @@ npm run dev
 The client runs on port 3000 and the api runs on port 5000.
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-## Authors
-This project was developed by **MDMA**
-* [Meetakshi Setiya](https://www.github.com/meetakshi253)
-* [Dev Rajput](https://www.github.com/thesantatitan)
-* [Mihir Chaturvedi](https://www.github.com/plibither8)
-* [Ananya Lohani](https://www.github.com/ananyalohani)
-## License
-[MIT](https://choosealicense.com/licenses/mit/)
